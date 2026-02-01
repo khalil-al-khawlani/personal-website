@@ -101,7 +101,13 @@ export function Resume({ language }: ResumeProps) {
   const t = translations[language];
 
   const handleDownloadCV = () => {
-    alert(language === 'en' ? 'CV download would start here' : 'سيبدأ تنزيل السيرة الذاتية هنا');
+    // Download CV
+    const link = document.createElement('a');
+    link.href = '/Khalil_Alkhawlani_CV.pdf';
+    link.download = 'Khalil_Alkhawlani_CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
