@@ -42,18 +42,18 @@ function Current({still,night}:{still:boolean,night:boolean}){
       const u=(i+flow)/cols
       const twist=Math.sin(u*6.7+phase*.74+side*1.5),bend=Math.cos(u*4.1-phase*.46)
       const d=.5+.5*Math.sin(phase+u*8),depth=(.53+d*.63)
-      const rise=sm ? .17:.32
+      const rise=sm ? .25:.32
       let x=w*(-.1+u*.87+z*.12*bend+Math.sin(u*6+phase)*.026)
       if(side)x=w-x
       let y=h*((side ? .21:.27)+u*.64+rise*(.4*Math.sin(5*u+t*.54+side)+.30*Math.cos(8*u+t*.72+side*1.6))+(z*(.22+.29*twist)+.07*bend)*amp)
       const dx=x-mx,dy=y-my,r2=dx*dx+dy*dy
       if(r2<44000){const k=.62*Math.pow(1-r2/44000,3);x+=dx*k;y+=dy*k}
       const fade=Math.min(1,(1-u)*3.2)*Math.min(1,Math.abs(x/w-.5)*2.45+.01)
-      const mask=Math.min(1,Math.max(.025,Math.abs(x/w-.5)*(sm?3:4)-.81+(y/h-.51)*2.8))
+      const mask=Math.min(1,Math.max(.025,Math.abs(x/w-.5)*(sm?3.55:4)-.81+(y/h-.51)*2.8))
       const alpha=fade*mask*(.26+.61*d)*(.4+.6*Math.sin(v*Math.PI))
       if(alpha<.028)continue
       ctx.globalAlpha=alpha
-      const size=(sm?1.25:1.68)*depth
+      const size=(sm?1.34:1.68)*depth
       ctx.fillRect(x,y,size*(1.4+.6*bend),size)
      }
     }
@@ -593,7 +593,7 @@ body{margin:0}
 .portfolio .lead{text-align:center;padding-top:clamp(144px,19.8vh,230px);padding-bottom:clamp(62px,10vh,125px)}
 .portfolio .eyebrow,.portfolio .kicker{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:12px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
 .portfolio .eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #4085ed1c}
-.portfolio h1{font-size:clamp(52px,7.55vw,134px);line-height:1.11;letter-spacing:-.078em;font-weight:700;margin:24px 0 18px}
+.portfolio h1{font-size:clamp(52px,7.55vw,134px);line-height:1.11;letter-spacing:-.061em;word-spacing:.04em;font-weight:700;margin:24px 0 18px}
 .portfolio h1 em{color:var(--blue);font:inherit}
 .portfolio .role{font-size:clamp(22px,2.2vw,38px);font-weight:600;line-height:1.5;letter-spacing:-.045em}
 .portfolio .role a{color:var(--blue);gap:3px;white-space:nowrap}
@@ -695,7 +695,7 @@ body{margin:0}
 .portfolio.studio .stage{height:1px}
 [dir=rtl] .portfolio{font-family:Alexandria,Tahoma,sans-serif;font-weight:400}
 [dir=rtl] .portfolio :is(h1,h2,h3,.word,.role,.kicker,.eyebrow,.cta .links){letter-spacing:0}
-[dir=rtl] .portfolio h1{font-size:clamp(52px,7vw,122px);line-height:1.35;margin:14px auto}
+[dir=rtl] .portfolio h1{font-size:clamp(52px,7vw,122px);line-height:1.35;margin:14px auto 32px}
 [dir=rtl] .portfolio h2{font-size:clamp(36px,4.3vw,68px);line-height:1.45}
 [dir=rtl] .portfolio h3{font-size:clamp(20px,1.8vw,28px);line-height:1.6}
 [dir=rtl] .portfolio .role{font-weight:500;font-size:clamp(20px,1.85vw,34px)}
@@ -717,7 +717,7 @@ body{margin:0}
  .portfolio .gridwork,.portfolio .designs{gap:35px 22px}
  .portfolio .firm,.portfolio .about{gap:5%}
  .portfolio .footlinks nav{display:none}
- .portfolio .stop{top:auto;bottom:0;transform:translateY(120%)}
+ .portfolio .stop{top:auto;bottom:-49px}
 }
 @media(max-width:740px){
  .portfolio .seal{width:35px;height:34px}
@@ -727,8 +727,8 @@ body{margin:0}
  .portfolio .mast{height:65px}
  .portfolio .sky{height:720px}
  .portfolio .lead{padding-top:136px;padding-bottom:70px}
- .portfolio .lead h1{font-size:clamp(45px,11.6vw,72px);letter-spacing:-.069em;line-height:1.09;text-wrap:balance}
- [dir=rtl] .portfolio .lead h1{font-size:clamp(36px,10.1vw,70px);line-height:1.48;margin-block:23px 14px}
+ .portfolio .lead h1{font-size:clamp(42px,11.6vw,72px);letter-spacing:-.052em;line-height:1.09;text-wrap:balance}
+ [dir=rtl] .portfolio .lead h1{font-size:clamp(34px,10.1vw,70px);line-height:1.48;margin-block:23px 14px}
  .portfolio .role,[dir=rtl] .portfolio .role{font-size:clamp(17px,4.5vw,23px);text-wrap:balance;line-height:1.7}
  .portfolio p,.portfolio .piece p,.portfolio .editorial p{font-size:15px}
  .portfolio .eyebrow,.portfolio .kicker{font-size:11px}
